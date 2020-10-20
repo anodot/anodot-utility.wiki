@@ -1,10 +1,15 @@
-## Key Performance Indicators (KPI)
+# Key Performance Indicators (KPI)
 
-[Alerts](#alert-instances)  
-[Anomalies](#raw-anomalies-per-rollup)  
-[Metrics](#eps-events-per-second)  
-[Composites](#number-of-composites)
+### Contents
+1. [Onprem](#Onprem)  
+       1. [Alerts](#alert-instances)  
+       2. [Anomalies](#raw-anomalies-per-rollup)  
+       3. [Metrics](#eps-events-per-second)  
+       4. [Composites](#number-of-composites)  
+2. [SaaS](#SaaS)
+***
 
+## Onprem
 ### Users
 The number of users created within the platform
 
@@ -272,11 +277,11 @@ Impact:  Indicates possible issues with creating too complex of composite metric
 
 ***
 ### Deployment Logs - Error Category Counts
-Alerts are not sent correctly to the recepient or errors with regards to the processing of the alert itself
+need definition
 
 ***Effective Range: < 10 in each error category per deployment***
 
-Impact: Platform is encountering errors during normal processing which could lead to data loss, missed alerts, or inconsistent platform behavior
+Impact: 
 
 ```kubectl logs --since 24h deploy/<service> | egrep <types> | egrep -v "INFO|WARN|graphite" | wc -l```
 
@@ -284,7 +289,146 @@ Impact: Platform is encountering errors during normal processing which could lea
 
 ***
 
-[Top](#key-performance-indicators-kpi)
+## SaaS
 
+### EPS Rate (Events per Second)
+
+need definition
+
+***Alert Threshold: 50% drop***
+
+Severity: High
+
+Impact: 
+
+Components: ```anodotd``` ```nginx``` ```cassandra```
+
+***
+
+### Composite Sample Rate 
+
+need definition
+
+***Alert Threshold: 50% drop***
+
+Severity: High
+
+Impact: 
+
+Components: ```composite``` ```alerts``` 
+
+***
+
+### Index Rate
+
+need definition
+
+***Alert Threshold: 50% drop***
+
+Severity: High
+
+Impact: 
+
+Components: ```alerts``` ```anomolies``` 
+
+***
+
+### Latency UI + API
+
+need definition
+
+***Alert Threshold: 30% drop***
+
+Severity: High
+
+Impact: 
+
+Components: ```user interface``` ```anodotd``` 
+
+***
+
+### Lost Sample Rate
+
+need definition
+
+***Alert Threshold: > 0***
+
+Severity: High
+
+Impact: 
+
+Components: ```anodotd``` ```cassandra``` 
+
+***
+
+### Stop Sending Metrics to S3
+
+need definition
+
+***Alert Threshold: > 3-4 hr gap***
+
+Severity: Medium
+
+Impact: 
+
+Components: ```anodotd``` ```fluentd``` 
+
+***
+
+### Eviction From Metrics Cache 
+
+need definition
+
+***Alert Threshold: > 0***
+
+Severity: High
+
+Impact: 
+
+Components: ```anodotd```
+
+***
+
+### Error 5xx/4xx 
+
+need definition
+
+***Alert Threshold: 50% increase***
+
+Severity: Medium
+
+Impact: 
+
+Components: ```anodotd```
+
+***
+
+### Kafka Partition Consumption Rate 
+
+need definition
+
+***Alert Threshold: = 0***
+
+Severity: High
+
+Impact: 
+
+Components: ```cross system```
+
+***
+
+### Redis Failures 
+
+need definition
+
+***Alert Threshold: > 0 for +30 mins***
+
+Severity: High
+
+Impact: 
+
+Components: ```composite``` ```alerts```
+
+[Top](#key-performance-indicators-kpi)
 
 
